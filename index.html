@@ -3,382 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="AF5108 期末复习精简版：按 7 大题型过老师课件关键例题。">
+<meta name="description" content="AF5108 期末考前冲刺工作台：7 大核心题型零滚动工作台、逐页课件精讲、英文理论示范、遮数自测、交互演练与官方 PV 现值查表。">
 <meta name="theme-color" content="#9b1c35">
-<title>AF5108 · 期末关键例题（精简版）</title>
-<style>
-:root{
-  --bg:#f6f5f2;--paper:#fff;--ink:#1f2a30;--muted:#66737a;--line:#e3e0da;
-  --brand:#9b1c35;--brand-soft:#fbeef1;--ok:#0f7a5c;--ok-soft:#e6f4ee;
-  --shadow:0 6px 24px #3a1a2010;--r:12px;
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-html[data-theme=dark]{
-  --bg:#181a1d;--paper:#22252a;--ink:#e8e8e6;--muted:#a3a8ad;--line:#363a40;
-  --brand:#f08aa0;--brand-soft:#3a2229;--ok:#7fd6b4;--ok-soft:#1f3a31;--shadow:none;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--font);-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 12px}
-button:hover{border-color:var(--brand)}
-a{color:var(--brand)}
-[hidden]{display:none!important}
-
-/* header */
-header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 18px;
-  background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .logo{font-weight:700;color:var(--brand);white-space:nowrap}
-header.top .sub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header.top .sp{flex:1}
-header.top button{font-size:13px;padding:5px 10px}
-
-/* layout */
-.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:22px 18px 80px}
-nav.side{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto}
-nav.side a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
-nav.side a:hover{background:var(--brand-soft)}
-nav.side a.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
-nav.side .num{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--line);color:var(--ink)}
-nav.side a.active .num{background:var(--brand);color:#fff}
-nav.side a.done .num{background:var(--ok);color:#fff}
-nav.side .cnt{margin-left:auto;color:var(--muted);font-size:12px}
-.prog{margin:14px 10px 0;font-size:12px;color:var(--muted)}
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
-
-/* mobile chips */
-nav.chips{display:none;position:sticky;top:51px;z-index:25;overflow-x:auto;white-space:nowrap;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.chips a{display:inline-block;margin-right:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink);text-decoration:none;background:var(--paper)}
-nav.chips a.active{background:var(--brand);border-color:var(--brand);color:#fff}
-nav.chips a.done:not(.active){border-color:var(--ok);color:var(--ok)}
-
-/* intro */
-.intro{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:26px;box-shadow:var(--shadow)}
-.intro h1{margin:0 0 4px;font-size:22px}
-.intro p{margin:4px 0;color:var(--muted)}
-.overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:12px}
-.overview a{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);font-size:14px}
-.overview a:hover{border-color:var(--brand)}
-.overview b{color:var(--brand);margin-right:6px}
-
-/* section */
-section.t{margin-bottom:46px}
-.t-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-left:5px solid var(--brand);padding:4px 0 4px 14px;margin-bottom:14px}
-.t-head h2{margin:0;font-size:22px}
-.t-head .src{color:var(--muted);font-size:13px}
-.t-head .sp{flex:1}
-.t-head label{font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--paper)}
-.t-head label:has(input:checked){border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
-
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
-.card h3{margin:0 0 6px;font-size:15px;color:var(--brand)}
-.card ol,.card ul{margin:4px 0;padding-left:22px}
-.card li{margin:2px 0}
-.card .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
-.ans{font-family:var(--mono);font-size:13.5px;background:var(--bg);border-radius:8px;padding:8px 12px;margin-top:8px;white-space:pre-wrap;line-height:1.6}
-.note{font-size:13px;color:var(--muted)}
-body.slides-only .card{display:none}
-
-/* slides */
-.slides{display:grid;gap:16px}
-figure.sl{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-figure.sl img{display:block;width:100%;height:auto;aspect-ratio:1754/1241;cursor:zoom-in;background:#fff}
-figure.sl figcaption{display:flex;gap:10px;align-items:baseline;padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px}
-figure.sl figcaption .pg{color:var(--muted);font-family:var(--mono);font-size:12px;flex:none}
-body.compact .slides{grid-template-columns:1fr 1fr}
-
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:100;background:#0d0d0fee;display:flex;flex-direction:column}
-.lb-bar{display:flex;align-items:center;gap:8px;padding:8px 14px;color:#eee;font-size:14px}
-.lb-bar .sp{flex:1}
-.lb-bar button{background:#ffffff14;border-color:#ffffff30;color:#fff}
-.lb-stage{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:0 10px 10px}
-.lb-stage img{max-width:100%;max-height:calc(100vh - 60px);background:#fff;border-radius:4px;margin:auto}
-.lb-stage.zoom img{max-width:none;max-height:none;width:180%}
-.lb-nav{position:fixed;top:50%;transform:translateY(-50%);font-size:28px;width:48px;height:64px;background:#ffffff18;border:none;color:#fff;border-radius:8px}
-.lb-nav.prev{left:8px}.lb-nav.next{right:8px}
-
-/* PV modal */
-.modal{position:fixed;inset:0;z-index:90;background:#0008;display:grid;place-items:center;padding:16px}
-.modal .box{background:var(--paper);border-radius:var(--r);max-width:1100px;width:100%;max-height:92vh;overflow:auto;padding:14px}
-.modal .box img{width:100%;display:block;margin-bottom:10px;background:#fff}
-.modal .hd{display:flex;align-items:center;margin-bottom:8px}.modal .hd b{flex:1}
-
-footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
-
-@media (max-width:900px){
-  .wrap{grid-template-columns:1fr;padding-top:14px}
-  nav.side{display:none}
-  nav.chips{display:block}
-  header.top .sub{display:none}
-  body.compact .slides{grid-template-columns:1fr}
-  .card .grid2{grid-template-columns:1fr}
-  html{scroll-padding-top:100px}
-}
-@media print{
-  header.top,nav,.t-head label,footer{display:none!important}
-  .wrap{display:block}
-  figure.sl{break-inside:avoid}
-}
-</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239b1c35'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='15' fill='white'%3EAF%3C/text%3E%3C/svg%3E">
+<title>AF5108 · 期末关键例题冲刺工作台</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <span class="logo">AF5108 关键例题</span>
-  <span class="sub">以老师课件为主 · 7 大题型 · 明天考试加油</span>
-  <span class="sp"></span>
-  <button id="btn-only" title="隐藏要点卡，只看课件">只看课件</button>
-  <button id="btn-compact" title="双列缩略显示">双列</button>
-  <button id="btn-pv">PV 表</button>
-  <button id="btn-theme" title="深色/浅色">◐</button>
-</header>
-<nav class="chips" id="chips"></nav>
 
-<div class="wrap">
-  <nav class="side" id="side"></nav>
-  <main id="main">
-    <div class="intro">
-      <h1>AF5108 期末 · 关键例题精简版</h1>
-      <p>内容按《AF5108-关键例题-复习课件格式》整理：每个题型 = 一张要点卡（解题步骤 + 关键答案用来对数）+ 老师课件原页。</p>
-      <p>点击课件图片全屏，<kbd>←</kbd>/<kbd>→</kbd> 翻页，<kbd>Z</kbd> 放大，<kbd>Esc</kbd> 关闭。看完一个题型勾“已掌握”。</p>
-      <div class="overview" id="overview"></div>
-    </div>
-    <div id="sections"></div>
-    <footer>
-      旧版完整网站（W1–W11 全部内容）已存档：<a href="full.html">full.html</a>
-    </footer>
+<header class="top">
+  <a href="#overview" class="logo-btn" id="btn-home" data-route="overview">
+    <span class="logo-mark">AF5108</span>
+    <span>期末冲刺工作台</span>
+  </a>
+  <span class="sub" id="top-sub">7 大核心题型 · 考前总览</span>
+  <span class="sp"></span>
+  <div class="top-actions">
+    <button type="button" class="top-btn" id="btn-layout" title="切换双栏精讲 / 专注课件模式" hidden>双栏精讲</button>
+    <button type="button" class="top-btn" id="btn-mask" title="遮住计算结果数字进行自测 (快捷键 M)">
+      <span>遮住数字</span><span class="kbd-hint">M</span>
+    </button>
+    <button type="button" class="top-btn" id="btn-pv" title="打开交互式 PV 现值表与原图 (快捷键 P)">
+      <span>PV 表</span><span class="kbd-hint">P</span>
+    </button>
+    <button type="button" class="top-btn" id="btn-theme" title="切换浅色 / 深色主题" aria-label="切换浅色或深色模式">◐</button>
+  </div>
+</header>
+
+<nav class="chips" id="chips" aria-label="题型快捷导航"></nav>
+
+<div class="app-shell">
+  <nav class="side" id="side" aria-label="章节与进度导航"></nav>
+  <main id="main-root">
+    <div id="main-view"></div>
   </main>
 </div>
 
-<div class="lb" id="lb" hidden>
+<!-- 全屏高清课件灯箱 -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="课件原图全屏预览">
   <div class="lb-bar">
-    <span id="lb-title"></span><span class="sp"></span>
-    <span id="lb-count"></span>
-    <button id="lb-zoom">放大 Z</button>
-    <button id="lb-close">关闭 Esc</button>
+    <span class="lb-title" id="lb-title"></span>
+    <span class="sp"></span>
+    <span class="lb-count" id="lb-count"></span>
+    <button type="button" id="lb-zoom-out" title="缩小">－</button>
+    <span class="lb-zoom-readout" id="lb-zoom-readout">100%</span>
+    <button type="button" id="lb-zoom-in" title="放大">＋</button>
+    <button type="button" id="lb-zoom-reset" title="切换缩放 (快捷键 Z / F)">适应 <span class="btn-long">/ 放大 Z</span></button>
+    <button type="button" id="lb-close" title="关闭灯箱 (Esc)">关闭 Esc</button>
   </div>
-  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
-  <button class="lb-nav prev" id="lb-prev" aria-label="上一页">‹</button>
-  <button class="lb-nav next" id="lb-next" aria-label="下一页">›</button>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" alt="老师课件原页高清图" draggable="false">
+  </div>
+  <button type="button" class="lb-nav prev" id="lb-prev" aria-label="上一页课件">‹</button>
+  <button type="button" class="lb-nav next" id="lb-next" aria-label="下一页课件">›</button>
+  <div class="lb-hint">滚轮缩放 · 放大后拖拽平移 · ←/→ 翻页 · Z/F 切换缩放 · Esc 关闭</div>
 </div>
 
-<div class="modal" id="pv" hidden>
-  <div class="box">
-    <div class="hd"><b>现值系数表（PV tables）</b><button id="pv-close">关闭</button></div>
-    <img src="assets/PV-tables/p001.jpg" alt="PV table 1" loading="lazy">
-    <img src="assets/PV-tables/p002.jpg" alt="PV table 2" loading="lazy">
+<!-- 交互式 PV 现值表弹窗 -->
+<div class="modal" id="pv-modal" hidden role="dialog" aria-modal="true" aria-label="官方 PV 现值系数表">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <div class="modal-hd-title">现值系数表（Official PV &amp; PVA Tables · 4 位小数）</div>
+      <button type="button" id="pv-close" title="关闭 (Esc / P)">关闭 Esc</button>
+    </div>
+    <div class="pv-tabs" id="pv-tabs" role="tablist" aria-label="现值表切换">
+      <button type="button" class="pv-tab-btn active" role="tab" data-pv-tab="pv1" aria-selected="true">PV of $1（复利现值表）</button>
+      <button type="button" class="pv-tab-btn" role="tab" data-pv-tab="pva" aria-selected="false">PV of Ordinary Annuity（普通年金现值表）</button>
+      <button type="button" class="pv-tab-btn" role="tab" data-pv-tab="img1" aria-selected="false">原图：p001.jpg（PV of $1）</button>
+      <button type="button" class="pv-tab-btn" role="tab" data-pv-tab="img2" aria-selected="false">原图：p002.jpg（Annuity）</button>
+    </div>
+    <div class="pv-body" id="pv-body"></div>
   </div>
 </div>
 
-<script>
-const T = [
- { id:'t1', name:'权责发生制与收付实现制', src:'课件 4.1 Accrual-Basis Accounting',
-   steps:[
-     '<b>权责发生制</b>：收入在<b>提供服务的期间</b>确认（不管何时收钱）；费用与收入<b>同期配比</b>。',
-     '<b>收付实现制</b>：收到现金才算收入，付出现金才算费用。',
-     '答题格式：按年份列 Revenue − Expense = Net income，两种方法各一行。'],
-   ans:`Fresh Colors：2024 刷楼、付成本 $50,000，开票 $80,000，2025 收款
-权责发生制  2024: 80,000 − 50,000 = 30,000   2025: 0
-收付实现制  2024: 0 − 50,000 = (50,000)      2025: 80,000 − 0 = 80,000`,
-   slides:[[2,'例题：Fresh Colors 权责 vs 收付对比表']] },
-
- { id:'t2', name:'三种折旧方法', src:'课件 9.2 Depreciation Methods',
-   steps:[
-     '<b>直线法</b>：(成本 − 残值) ÷ 年限，每年相同。',
-     '<b>双倍余额递减法</b>：费率 = 2 ÷ 年限；折旧 = <b>期初账面价值 × 费率</b>（计算时<b>不减残值</b>）；最后一年倒挤到账面价值 = 残值。',
-     '<b>工作量法</b>：单位成本 = (成本 − 残值) ÷ 总工作量；折旧 = 当年实际工作量 × 单位成本（<b>不需要按月份折算</b>）。',
-     '三种方法总折旧额相同（都是可折旧成本），只是<b>时间分布不同</b>。'],
-   ans:`Bill's Pizzas：成本 13,000，残值 1,000，5 年 / 100,000 英里
-年份      直线法    双倍余额   工作量法
-2025      2,400     5,200      1,800 (15,000×0.12)
-2026      2,400     3,120      3,600
-2027      2,400     1,872      2,400
-2028      2,400     1,123      3,000
-2029      2,400       685*     1,200
-合计     12,000    12,000     12,000     *末年倒挤至残值 1,000`,
-   slides:[[4,'直线法：可折旧成本 12,000 ÷ 5 = 2,400'],[5,'直线法折旧表'],[6,'双倍余额递减：费率 1/5 × 2 = 40%'],[7,'双倍余额递减折旧表（末年调整至残值）'],[8,'工作量法：每英里 0.12'],[9,'工作量法折旧表'],[10,'三种方法对比：总额相同，时间不同']] },
-
- { id:'t3', name:'间接法现金流量表', src:'Week 6 课件 · Brunswick Inc.',
-   steps:[
-     '<b>经营活动</b>：从净利润开始 → 加回折旧/摊销 → 扣除处置利得（加回损失）→ 调整流动资产/流动负债变动。',
-     '流动<b>资产减少 → 加回</b>，增加 → 扣除；流动<b>负债增加 → 加回</b>，减少 → 扣除。',
-     '利得 = 售价 − 账面价值（原值 − 累计折旧）；售价全额放<b>投资活动</b>流入。',
-     '<b>投资活动</b>：用补充资料解释设备、土地变动；资产负债表变动解释不完的部分 = 另一笔购买。',
-     '<b>非现金交易</b>（如发行票据换土地）不进现金流量表，只做披露；只把收到现金的部分计入。',
-     '<b>筹资活动</b>：发行票据/股票的现金部分、支付股利（股利 = 期初留存收益 + 净利润 − 期末留存收益）。',
-     '最后核对：现金净增加额 = 期末现金 − 期初现金。'],
-   ans:`经营活动
- Net income                       25,400
- + 折旧                            4,100
- − 处置设备利得 (11,000−8,000)     (3,000)
- + 应收账款减少                    1,590
- + 存货减少                        1,483
- + 预付费用减少                    1,700
- − 应付账款减少                   (3,440)
- − 应交所得税减少                 (1,199)
- − 应付工资减少                   (9,200)
- + 应付利息增加                      940
- 经营活动净额                     18,374
-投资活动  处置设备 11,000；购买设备 (23,000)=16,000+7,000 → (12,000)
-          土地 17,900 用票据交换 → 非现金，不入表
-筹资活动  发行票据 9,900 (=27,800−17,900)；发行股票 3,700；
-          支付股利 (11,990) (=14,160+25,400−27,570) → 1,610
-现金净增加 7,984；期初 14,340 → 期末 22,324 ✓`,
-   slides:[[12,'题目：比较资产负债表'],[13,'题目：补充资料 + 要求'],[14,'Step 1 经营活动：从净利润开始'],[15,'净利润 25,400'],[16,'净利润的三类调整'],[17,'补充资料：折旧 4,100'],[18,'加回折旧'],[19,'处置利得 = 11,000 − 8,000 = 3,000'],[20,'扣除利得；接下来分析流动项目'],[21,'应收账款减少 → 加回'],[22,'存货减少 → 加回'],[23,'预付费用减少 → 加回'],[24,'流动资产调整完成'],[25,'应付账款减少 → 扣除'],[26,'应交所得税减少 → 扣除'],[27,'应付工资减少 → 扣除'],[28,'应付利息增加 → 加回'],[29,'经营活动净额 18,374'],[30,'Step 2 投资与筹资活动'],[31,'设备增加 14,000：处置 + 购买？'],[32,'处置：原值 9,000 减少，收现 11,000'],[33,'投资活动：处置设备 +11,000'],[34,'购买新设备 16,000'],[35,'设备还有 7,000 增加未解释'],[36,'补充资料：额外购买 7,000'],[37,'购买设备 (23,000) = 16,000 + 7,000'],[38,'土地增加 17,900：用票据交换，非现金'],[39,'投资活动净额 (12,000)，土地不入表'],[40,'票据 27,800 中收现 9,900'],[41,'筹资活动：发行票据 9,900'],[42,'普通股增加 3,700，全部收现'],[43,'筹资活动：发行股票 3,700'],[44,'股利 = 14,160 + 25,400 − 27,570 = 11,990'],[45,'完整现金流量表：现金净增加 7,984']] },
-
- { id:'t4', name:'比率与盈利质量', src:'In-class tutorial · P13.1',
-   steps:[
-     '<b>纵向分析</b>：利润表各项 ÷ 净销售额（Net sales = 100%）。',
-     '<b>ROA</b> = 净利润 ÷ <b>平均</b>总资产（总资产 = 流动资产 + 厂房资产，取两年平均）。',
-     '<b>ROE</b> = (净利润 − 优先股股利) ÷ <b>平均</b>普通股股东权益（普通股 + 留存收益）。',
-     '结论：比率高者盈利能力更强（本题 Lord 更好）。'],
-   ans:`Duke  净利润 477,000 (25.8%)   Lord  净利润 143,400 (26.3%)
-ROA  Duke 477,000 / 832,593 = 57.3%    Lord 143,400 / 214,172 = 67.0%
-ROE  Duke 477,000 / 659,528 = 72.3%    Lord 143,400 / 154,047 = 93.1%
-→ Lord Company 更盈利`,
-   slides:[[47,'P13.1 题目'],[48,'(a) 编制利润表 + 纵向分析'],[49,'ROA = 净利润 / 平均总资产'],[50,'ROE = 净利润 / 平均普通股股东权益']] },
-
- { id:'t5', name:'制成品成本（COGM）', src:'In-class tutorial · E14.17',
-   steps:[
-     '直接材料耗用 = 期初原材料 + 本期采购 − 期末原材料。',
-     '总制造成本 = 直接材料 + 直接人工 + 制造费用（逐项列出）。',
-     '<b>COGM = 期初在产品 + 总制造成本 − 期末在产品</b>。',
-     '(b) 资产负债表存货：产成品、在产品、原材料分别列示（期末数）。'],
-   ans:`直接材料 9,000 + 54,000 − 13,100 = 49,900
-直接人工 47,000；制造费用 5,500+4,000+4,000+3,100+1,800+1,500 = 19,900
-总制造成本 116,800；+ 期初 WIP 5,000 = 121,800
-− 期末 WIP 7,000 → COGM = 114,800
-(b) 存货：产成品 8,000 / 在产品 7,000 / 原材料 13,100 = 28,100`,
-   slides:[[52,'E14.17 题目 + COGM 公式'],[53,'COGM 表 = 114,800']] },
-
- { id:'t6', name:'CVP 分析', src:'In-class tutorial · P18.3',
-   steps:[
-     '先把成本分成<b>变动</b>和<b>固定</b>（制造费用、销售费用、管理费用都要拆）。',
-     'CVP 利润表：销售收入 − 变动成本 = 边际贡献 − 固定成本 = 净利润（列每单位、占销售额 %）。',
-     '保本点（数量）= 固定成本 ÷ 单位边际贡献；保本点（金额）= 数量 × 单价（或固定成本 ÷ 边际贡献率）。',
-     '目标利润销量 = (固定成本 + 目标净利润) ÷ 单位边际贡献。',
-     '安全边际 = 实际销售额 − 保本销售额；安全边际率 = 安全边际 ÷ 实际销售额。'],
-   ans:`单价 0.50，销量 3,600,000；变动成本 1,260,000 (0.35/单位, 70%)
-边际贡献 540,000 (0.15/单位, 30%)；固定成本 405,000；净利润 135,000
-(b) 保本点 405,000 / 0.15 = 2,700,000 单位 = $1,350,000
-(c) 边际贡献率 30%；安全边际 1,800,000 − 1,350,000 = 450,000 → 25%
-(d) 目标净利润 180,000：(405,000+180,000)/0.15 = 3,900,000 单位 = $1,950,000`,
-   slides:[[55,'P18.3 题目'],[56,'(a) CVP 利润表'],[57,'(b) 保本点'],[58,'(d) 目标利润所需销售额'],[59,'(c) 安全边际率 25%']] },
-
- { id:'t7', name:'资本预算', src:'In-class tutorial · E25.11',
-   steps:[
-     '<b>现金回收期</b>（各年现金流不等）：逐年累计现金流，收回的那一年按比例算小数部分。',
-     '<b>NPV</b> = Σ(各年现金流 × 折现系数) − 初始投资；用 PV 表查对应利率（本题 11%）的系数。',
-     'NPV ≥ 0 → 可接受。',
-     '注：用的是<b>现金流</b>（Annual Cash Flows），不是净利润。'],
-   ans:`初始投资 105,000；现金流 45,000 / 40,000 / 35,000 / 30,000 / 25,000
-(a) 回收期：2 年累计 85,000；(105,000−85,000)/35,000 = 0.57 → 2.57 年
-(c) NPV @11%：40,541 + 32,465 + 25,592 + 19,762 + 14,836 = 133,196
-    133,196 − 105,000 = 28,196 > 0 → 可接受`,
-   extra:'(b) 平均回报率课件未展开：平均净利润 14,000 ÷ 平均投资 (105,000+0)/2 = 52,500 ≈ 26.7%。',
-   slides:[[61,'E25.11 题目'],[62,'(a) 现金回收期 2.57 年'],[63,'现值系数表：11% 列'],[64,'NPV：各年现金流折现'],[65,'NPV = 28,196']] },
-];
-
-const $ = s => document.querySelector(s);
-const img = p => `assets/key-slides/s-${String(p).padStart(2,'0')}.jpg`;
-const KEY = 'af5108-lite-done';
-let done = JSON.parse(localStorage.getItem(KEY) || '{}');
-
-// build
-const flat = [];
-$('#sections').innerHTML = T.map((t, i) => {
-  const figs = t.slides.map(([p, cap]) => {
-    const idx = flat.push({ p, cap, t: i }) - 1;
-    return `<figure class="sl"><img src="${img(p)}" alt="${cap}" loading="lazy" data-i="${idx}"><figcaption><span class="pg">P${p}</span><span>${cap}</span></figcaption></figure>`;
-  }).join('');
-  return `<section class="t" id="${t.id}">
-    <div class="t-head"><h2>题型 ${i+1}　${t.name}</h2><span class="src">${t.src} · ${t.slides.length} 页</span><span class="sp"></span>
-      <label><input type="checkbox" data-done="${t.id}" ${done[t.id]?'checked':''}> 已掌握</label></div>
-    <div class="card"><h3>解题步骤</h3><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
-      <h3 style="margin-top:10px">关键答案（对数用）</h3><div class="ans">${t.ans}</div>
-      ${t.extra?`<p class="note">${t.extra}</p>`:''}</div>
-    <div class="slides">${figs}</div></section>`;
-}).join('');
-
-const navHtml = cls => T.map((t,i)=>`<a href="#${t.id}" data-t="${t.id}"><span class="num">${i+1}</span>${t.name}<span class="cnt">${t.slides.length}</span></a>`).join('');
-$('#side').innerHTML = navHtml() + `<div class="prog">已掌握 <span id="pc">0</span>/7<div class="bar"><i id="pb"></i></div></div>`;
-$('#chips').innerHTML = T.map((t,i)=>`<a href="#${t.id}" data-t="${t.id}">${i+1} ${t.name}</a>`).join('');
-$('#overview').innerHTML = T.map((t,i)=>`<a href="#${t.id}"><b>${i+1}</b>${t.name}</a>`).join('');
-
-function refreshDone(){
-  let n = 0;
-  document.querySelectorAll('[data-t]').forEach(a => a.classList.toggle('done', !!done[a.dataset.t]));
-  T.forEach(t => done[t.id] && n++);
-  $('#pc').textContent = n; $('#pb').style.width = (n/7*100)+'%';
-}
-document.addEventListener('change', e => {
-  const id = e.target.dataset.done; if (!id) return;
-  done[id] = e.target.checked; localStorage.setItem(KEY, JSON.stringify(done)); refreshDone();
-});
-refreshDone();
-
-// active section highlight
-const obs = new IntersectionObserver(es => {
-  es.forEach(e => { if (e.isIntersecting) {
-    document.querySelectorAll('[data-t]').forEach(a => a.classList.toggle('active', a.dataset.t === e.target.id));
-    const c = document.querySelector(`#chips [data-t="${e.target.id}"]`); c && c.scrollIntoView({inline:'center',block:'nearest'});
-  }});
-}, { rootMargin: '-40% 0px -55% 0px' });
-document.querySelectorAll('section.t').forEach(s => obs.observe(s));
-
-// toggles
-const pref = JSON.parse(localStorage.getItem('af5108-lite-pref') || '{}');
-const savePref = () => localStorage.setItem('af5108-lite-pref', JSON.stringify(pref));
-function applyPref(){
-  document.documentElement.dataset.theme = pref.dark ? 'dark' : '';
-  document.body.classList.toggle('slides-only', !!pref.only);
-  document.body.classList.toggle('compact', !!pref.compact);
-  $('#btn-only').textContent = pref.only ? '显示要点' : '只看课件';
-  $('#btn-compact').textContent = pref.compact ? '单列' : '双列';
-}
-$('#btn-theme').onclick = () => { pref.dark = !pref.dark; savePref(); applyPref(); };
-$('#btn-only').onclick = () => { pref.only = !pref.only; savePref(); applyPref(); };
-$('#btn-compact').onclick = () => { pref.compact = !pref.compact; savePref(); applyPref(); };
-applyPref();
-
-// PV modal
-$('#btn-pv').onclick = () => $('#pv').hidden = false;
-$('#pv-close').onclick = () => $('#pv').hidden = true;
-$('#pv').onclick = e => { if (e.target.id === 'pv') $('#pv').hidden = true; };
-
-// lightbox
-let cur = 0;
-function show(i){
-  cur = (i + flat.length) % flat.length;
-  const s = flat[cur];
-  $('#lb-img').src = img(s.p);
-  $('#lb-title').textContent = `题型 ${s.t+1} ${T[s.t].name} · ${s.cap}`;
-  $('#lb-count').textContent = `${cur+1} / ${flat.length}`;
-  $('#lb').hidden = false; document.body.style.overflow = 'hidden';
-}
-function close(){ $('#lb').hidden = true; $('#lb-stage').classList.remove('zoom'); document.body.style.overflow = ''; }
-document.addEventListener('click', e => { if (e.target.matches('figure.sl img')) show(+e.target.dataset.i); });
-$('#lb-prev').onclick = () => show(cur-1);
-$('#lb-next').onclick = () => show(cur+1);
-$('#lb-close').onclick = close;
-$('#lb-zoom').onclick = () => $('#lb-stage').classList.toggle('zoom');
-document.addEventListener('keydown', e => {
-  if (!$('#pv').hidden && e.key === 'Escape') { $('#pv').hidden = true; return; }
-  if ($('#lb').hidden) return;
-  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(cur+1); }
-  else if (e.key === 'ArrowLeft') show(cur-1);
-  else if (e.key === 'Escape') close();
-  else if (e.key.toLowerCase() === 'z') $('#lb-stage').classList.toggle('zoom');
-});
-let tx = null;
-$('#lb').addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
-$('#lb').addEventListener('touchend', e => {
-  if (tx === null || $('#lb-stage').classList.contains('zoom')) return;
-  const dx = e.changedTouches[0].clientX - tx; tx = null;
-  if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
-});
-</script>
+<script src="data/common.js"></script>
+<script src="data/t1_t2.js"></script>
+<script src="data/t3.js"></script>
+<script src="data/t4_t5.js"></script>
+<script src="data/t6_t7.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
